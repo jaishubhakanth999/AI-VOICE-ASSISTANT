@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kanth Voice Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="noise"></div>
+  <main class="shell">
+    <section class="hero-card">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">Local Python AI System</p>
+          <h1>Kanth Voice Assistant</h1>
+        </div>
+        <div class="status-pill" id="connectionStatus">
+          <span class="dot"></span>
+          <span>Ready</span>
+        </div>
+      </div>
+
+      <div class="assistant-stage">
+        <div class="orb-wrap" id="orbWrap" aria-label="Kanth assistant visualizer">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"></div>
+          <div class="ring ring-4"></div>
+          <div class="core">
+            <span>K</span>
+          </div>
+          <div class="pulse pulse-1"></div>
+          <div class="pulse pulse-2"></div>
+        </div>
+
+        <div class="command-panel">
+          <p class="wake-label">Continuous listening</p>
+          <div class="wake-word">No wake word</div>
+          <p class="hint">Say directly: <b>weather in Chennai</b> · <b>open YouTube</b> · <b>summarize Python decorators</b></p>
+
+          <div class="controls">
+            <button id="listenBtn" class="primary-btn">Start Listening</button>
+            <button id="stopBtn" class="ghost-btn">Stop</button>
+            <button id="muteBtn" class="ghost-btn">Mute Voice</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="console-card">
+      <div class="console-head">
+        <div>
+          <p class="eyebrow">Conversation Console</p>
+          <h2>Ask by voice or type</h2>
+        </div>
+        <button id="clearBtn" class="small-btn">Clear</button>
+      </div>
+
+      <div id="chatLog" class="chat-log">
+        <div class="message assistant">
+          <div class="avatar">K</div>
+          <div class="bubble">Boss, I am ready. Start listening and speak any command directly.</div>
+        </div>
+      </div>
+
+      <form id="commandForm" class="input-row">
+        <input id="commandInput" autocomplete="off" placeholder="Type command... Example: open OpenRouter" />
+        <button type="submit">Send</button>
+      </form>
+
+      <div class="quick-actions">
+        <button data-command="weather in Chennai">Weather</button>
+        <button data-command="open OpenRouter">OpenRouter</button>
+        <button data-command="summarize artificial intelligence in simple words">Summarize AI</button>
+        <button data-command="open Google">Google</button>
+      </div>
+    </section>
+
+    <section class="feature-grid">
+      <article>
+        <span>01</span>
+        <h3>OpenRouter AI</h3>
+        <p>Questions and summaries are answered by OpenRouter from the Python backend.</p>
+      </article>
+      <article>
+        <span>02</span>
+        <h3>Continuous Voice</h3>
+        <p>Browser speech recognition keeps listening and sends commands directly.</p>
+      </article>
+      <article>
+        <span>03</span>
+        <h3>Browser Control</h3>
+        <p>Say “open YouTube”, “open GitHub”, or search any topic instantly.</p>
+      </article>
+      <article>
+        <span>04</span>
+        <h3>Weather Summary</h3>
+        <p>Gets live weather through Open-Meteo and speaks the forecast respectfully.</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
